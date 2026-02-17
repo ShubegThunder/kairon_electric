@@ -1,0 +1,413 @@
+/* Apple-inspired CSS for Kairo Electric */
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #1d1d1f;
+    background-color: #fff;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: #06c;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #0066cc;
+}
+
+/* Navigation Header - Apple Style */
+.navigation-header {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: saturate(180%) blur(20px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.navigation-bar {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 22px;
+    height: 100px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo-image {
+    height: 100px;
+    width: auto;
+    transition: opacity 0.3s ease;
+}
+
+.logo-image:hover {
+    opacity: 0.7;
+}
+
+.navigation-links {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+    align-items: center;
+}
+
+.navigation-links li a {
+    font-size: 12px;
+    font-weight: 400;
+    color: #1d1d1f;
+    letter-spacing: -0.01em;
+    transition: opacity 0.3s ease;
+}
+
+.navigation-links li a:hover {
+    opacity: 0.7;
+}
+
+/* Hero Section - Apple Style */
+.hero {
+    text-align: center;
+    padding: 80px 20px 100px;
+    background: linear-gradient(180deg, #f5f5f7 0%, #ffffff 100%);
+    position: relative;
+}
+
+.hero figure {
+    margin: 0;
+}
+
+.since {
+    font-size: 17px;
+    font-weight: 600;
+    color: #6e6e73;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+}
+
+.hero-content-heading {
+    font-size: 56px;
+    line-height: 1.07;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: #1d1d1f;
+    margin: 0 auto 20px;
+    max-width: 900px;
+}
+
+.hero-content {
+    font-size: 28px;
+    line-height: 1.14;
+    font-weight: 400;
+    letter-spacing: 0.007em;
+    color: #6e6e73;
+    margin: 0 auto 40px;
+    max-width: 800px;
+}
+
+.hero-contact-link {
+    display: inline-block;
+    background: #0071e3;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 980px;
+    font-size: 17px;
+    font-weight: 400;
+    transition: all 0.3s ease;
+    margin-bottom: 60px;
+}
+
+.hero-contact-link:hover {
+    background: #0077ed;
+    transform: scale(1.02);
+}
+
+.hero-image {
+    width: 100%;
+    max-width: 1200px;
+    height: auto;
+    border-radius: 18px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
+    display: block;
+}
+
+/* Generac and EV Cards - Apple Style */
+.Generac-card {
+    max-width: 1000px;
+    margin: 80px auto;
+    padding: 60px 40px;
+    text-align: center;
+    background: #f5f5f7;
+    border-radius: 18px;
+}
+
+.Generac-card-content-heading,
+.EV-card-content-heading {
+    font-size: 40px;
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.003em;
+    color: #1d1d1f;
+    margin-bottom: 20px;
+}
+
+.Generac-card-content {
+    font-size: 21px;
+    line-height: 1.38;
+    font-weight: 400;
+    letter-spacing: 0.011em;
+    color: #6e6e73;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* About Section */
+.about {
+    text-align: center;
+    padding: 100px 20px;
+    background: #fff;
+}
+
+.about-heading {
+    font-size: 48px;
+    line-height: 1.08;
+    font-weight: 600;
+    letter-spacing: -0.003em;
+    color: #1d1d1f;
+    margin-bottom: 24px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.about-content {
+    font-size: 21px;
+    line-height: 1.38;
+    font-weight: 400;
+    letter-spacing: 0.011em;
+    color: #6e6e73;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Footer - Apple Style */
+footer {
+    background: #f5f5f7;
+    padding: 60px 20px 20px;
+    margin-top: 100px;
+}
+
+footer figure {
+    margin: 0;
+}
+
+.footer-logo {
+    display: block;
+    height: 100px;
+    width: auto;
+    margin: 0 auto 50px;
+}
+
+.footer-articles {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.footer-article {
+    text-align: left;
+}
+
+.footer-article ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-article ul li {
+    margin-bottom: 8px;
+}
+
+.footer-article address {
+    font-style: normal;
+}
+
+.footer-article address a {
+    color: #6e6e73;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-article address a:hover {
+    color: #1d1d1f;
+}
+
+.footer-article-heading {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1d1d1f;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+
+.footer-article-content {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #6e6e73;
+    margin-bottom: 8px;
+}
+
+.fotter-quick-links {
+    list-style: none;
+    padding: 0;
+}
+
+.fotter-quick-links li {
+    margin-bottom: 8px;
+}
+
+.fotter-quick-links li a {
+    font-size: 12px;
+    color: #6e6e73;
+    transition: color 0.3s ease;
+}
+
+.fotter-quick-links li a:hover {
+    color: #1d1d1f;
+}
+
+.copyright {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #d2d2d7;
+    margin-top: 20px;
+}
+
+.copyright p {
+    font-size: 12px;
+    color: #6e6e73;
+    line-height: 1.5;
+}
+
+.copyright small {
+    font-size: 12px;
+}
+
+.web-developer-portfolio {
+    color: #06c;
+    transition: color 0.3s ease;
+}
+
+.web-developer-portfolio:hover {
+    color: #0077ed;
+}
+
+/* Responsive Design */
+@media (max-width: 1068px) {
+    .hero-content-heading {
+        font-size: 48px;
+    }
+    
+    .hero-content {
+        font-size: 24px;
+    }
+    
+    .Generac-card-content-heading,
+    .EV-card-content-heading {
+        font-size: 32px;
+    }
+    
+    .about-heading {
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 734px) {
+    .navigation-links {
+        gap: 20px;
+    }
+    
+    .navigation-links li a {
+        font-size: 11px;
+    }
+    
+    .hero {
+        padding: 60px 20px 80px;
+    }
+    
+    .hero-content-heading {
+        font-size: 32px;
+    }
+    
+    .hero-content {
+        font-size: 19px;
+    }
+    
+    .Generac-card {
+        padding: 40px 20px;
+        margin: 40px 20px;
+    }
+    
+    .Generac-card-content-heading,
+    .EV-card-content-heading {
+        font-size: 28px;
+    }
+    
+    .Generac-card-content {
+        font-size: 17px;
+    }
+    
+    .about {
+        padding: 60px 20px;
+    }
+    
+    .about-heading {
+        font-size: 32px;
+    }
+    
+    .about-content {
+        font-size: 17px;
+    }
+    
+    .footer-articles {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 30px;
+    }
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Selection Color */
+::selection {
+    background: #0071e3;
+    color: #fff;
+}
+
+/* Focus Styles for Accessibility */
+a:focus,
+button:focus {
+    outline: 2px solid #0071e3;
+    outline-offset: 2px;
+}

@@ -1,0 +1,1625 @@
+/* responsive.css */
+/* Kairo Electric - Responsive Design System */
+
+/* ==========================================================================
+   Mobile Menu Icon Styles
+   ========================================================================== */
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    margin-left: auto;
+    z-index: 1001;
+}
+
+.menu-icon {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: #1d1d1f;
+    position: relative;
+    transition: background-color 0.3s ease;
+}
+
+.menu-icon::before,
+.menu-icon::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 2px;
+    background-color: #1d1d1f;
+    left: 0;
+    transition: all 0.3s ease;
+}
+
+.menu-icon::before {
+    top: -6px;
+}
+
+.menu-icon::after {
+    bottom: -6px;
+}
+
+/* Active state for menu icon */
+.menu-toggle.active .menu-icon {
+    background-color: transparent;
+}
+
+.menu-toggle.active .menu-icon::before {
+    transform: rotate(45deg);
+    top: 0;
+}
+
+.menu-toggle.active .menu-icon::after {
+    transform: rotate(-45deg);
+    bottom: 0;
+}
+
+/* Dark mode support for menu icon */
+@media (prefers-color-scheme: dark) {
+    .menu-icon,
+    .menu-icon::before,
+    .menu-icon::after {
+        background-color: #f5f5f7;
+    }
+    
+    .menu-toggle.active .menu-icon {
+        background-color: transparent;
+    }
+}
+
+/* ==========================================================================
+   Mobile Navigation Styles
+   ========================================================================== */
+
+.mobile-nav-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.mobile-nav-overlay.active {
+    opacity: 1;
+}
+
+.mobile-nav {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 280px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: saturate(180%) blur(20px);
+    z-index: 1000;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 80px 20px 40px;
+    overflow-y: auto;
+}
+
+.mobile-nav.active {
+    transform: translateX(0);
+}
+
+.mobile-nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mobile-nav-links li {
+    margin-bottom: 24px;
+    opacity: 0;
+    transform: translateX(20px);
+    transition: all 0.3s ease;
+}
+
+.mobile-nav.active .mobile-nav-links li {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.mobile-nav-links li:nth-child(1) { transition-delay: 0.1s; }
+.mobile-nav-links li:nth-child(2) { transition-delay: 0.15s; }
+.mobile-nav-links li:nth-child(3) { transition-delay: 0.2s; }
+.mobile-nav-links li:nth-child(4) { transition-delay: 0.25s; }
+
+.mobile-nav-links li a {
+    font-size: 24px;
+    font-weight: 500;
+    color: #1d1d1f;
+    text-decoration: none;
+    display: block;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    transition: color 0.3s ease;
+}
+
+.mobile-nav-links li a:hover,
+.mobile-nav-links li a:focus {
+    color: #0071e3;
+}
+
+.mobile-nav-links li a[aria-current="page"] {
+    color: #0071e3;
+    font-weight: 600;
+}
+
+.mobile-nav-contact {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.mobile-nav-contact h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1d1d1f;
+    margin-bottom: 16px;
+}
+
+.mobile-nav-contact p {
+    font-size: 16px;
+    color: #6e6e73;
+    margin-bottom: 12px;
+}
+
+.mobile-nav-contact a {
+    color: #0071e3;
+    text-decoration: none;
+    font-size: 16px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* Dark mode support for mobile nav */
+@media (prefers-color-scheme: dark) {
+    .mobile-nav {
+        background: rgba(29, 29, 31, 0.95);
+    }
+    
+    .mobile-nav-links li a {
+        color: #f5f5f7;
+        border-bottom-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .mobile-nav-contact h3 {
+        color: #f5f5f7;
+    }
+    
+    .mobile-nav-contact p {
+        color: #a1a1a6;
+    }
+    
+    .mobile-nav-contact a {
+        color: #5fa8ff;
+    }
+}
+
+/* ==========================================================================
+   Projector & Desktop Monitors (1920px and above)
+   ========================================================================== */
+
+@media screen and (min-width: 1920px) {
+    /* Enhanced layout for large screens */
+    .navigation-bar,
+    .legal-container,
+    .footer-articles,
+    .services-grid,
+    .contact-grid {
+        max-width: 1400px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .hero-content-heading,
+    .about-page-title,
+    .services-hero-title {
+        font-size: 72px;
+        max-width: 1100px;
+    }
+    
+    .hero-content,
+    .about-content,
+    .services-hero-description {
+        font-size: 32px;
+        max-width: 1000px;
+    }
+    
+    .services-grid {
+        grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+        gap: 50px;
+    }
+    
+    .service-card-image-wrapper {
+        height: 300px;
+    }
+    
+    .about-page-hero,
+    .contact-hero,
+    .services-hero {
+        padding: 120px 20px 140px;
+    }
+}
+
+/* ==========================================================================
+   Standard Desktop & Laptop (1024px - 1919px)
+   ========================================================================== */
+
+@media screen and (max-width: 1068px) {
+    /* Navigation adjustments */
+    .navigation-bar {
+        max-width: 90%;
+        padding: 0 20px;
+    }
+    
+    /* Hero section */
+    .hero-content-heading,
+    .about-page-title,
+    .services-hero-title {
+        font-size: 48px;
+    }
+    
+    .hero-content,
+    .services-hero-description {
+        font-size: 24px;
+    }
+    
+    .contact-hero-title {
+        font-size: 48px;
+    }
+    
+    .contact-hero-description {
+        font-size: 21px;
+    }
+    
+    /* Card adjustments */
+    .Generac-card,
+    .service-card {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+    
+    /* Grid adjustments */
+    .services-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+    }
+    
+    .contact-grid {
+        gap: 50px;
+    }
+    
+    /* Section title adjustments */
+    .services-overview-title,
+    .why-choose-title,
+    .testimonials-title,
+    .why-contact-title {
+        font-size: 40px;
+    }
+    
+    .legal-title {
+        font-size: 40px;
+    }
+    
+    .legal-heading {
+        font-size: 28px;
+    }
+}
+
+/* ==========================================================================
+   Tablet Landscape & Small Laptops (768px - 1023px)
+   ========================================================================== */
+
+@media screen and (max-width: 868px) {
+    /* Navigation */
+    .navigation-bar {
+        padding: 0 16px;
+        height: 80px;
+    }
+    
+    .navigation-links {
+        gap: 20px;
+    }
+    
+    /* Hero sections */
+    .hero,
+    .contact-hero,
+    .services-hero,
+    .about-page-hero {
+        padding: 60px 20px 80px;
+    }
+    
+    .hero-content-heading,
+    .about-page-title,
+    .services-hero-title {
+        font-size: 40px;
+    }
+    
+    .hero-content,
+    .services-hero-description {
+        font-size: 21px;
+    }
+    
+    .contact-hero-title {
+        font-size: 40px;
+    }
+    
+    .contact-hero-description {
+        font-size: 19px;
+    }
+    
+    /* Cards and sections */
+    .Generac-card {
+        padding: 40px 30px;
+        margin: 60px auto;
+    }
+    
+    .services-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+    }
+    
+    .service-card-content {
+        padding: 25px;
+    }
+    
+    .service-card-title {
+        font-size: 24px;
+    }
+    
+    /* Footer */
+    .footer-articles {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+    
+    /* Legal pages */
+    .legal-title {
+        font-size: 36px;
+    }
+    
+    .legal-heading {
+        font-size: 26px;
+    }
+}
+
+/* ==========================================================================
+   Tablet Portrait & Large Phones (768px and below) - Mobile Menu Activation
+   ========================================================================== */
+
+@media screen and (max-width: 768px) {
+    /* Show mobile menu toggle */
+    .menu-toggle {
+        display: block;
+    }
+    
+    /* Hide desktop navigation links */
+    .navigation-links {
+        display: none;
+    }
+    
+    /* Show mobile navigation elements */
+    .mobile-nav,
+    .mobile-nav-overlay {
+        display: block;
+    }
+    
+    /* Prevent body scrolling when menu is open */
+    body.menu-open {
+        overflow: hidden;
+    }
+    
+    /* Ensure logo remains visible */
+    .logo {
+        z-index: 1002;
+        position: relative;
+    }
+    
+    /* Adjust navigation bar for mobile */
+    .navigation-bar {
+        justify-content: space-between;
+    }
+}
+
+/* ==========================================================================
+   Tablet Portrait & Large Phones (576px - 767px)
+   ========================================================================== */
+
+@media screen and (max-width: 734px) {
+    /* Navigation - Mobile-friendly */
+    .navigation-bar {
+        height: 70px;
+    }
+    
+    /* Hero sections */
+    .hero,
+    .contact-hero,
+    .services-hero,
+    .about-page-hero {
+        padding: 50px 16px 70px;
+    }
+    
+    .hero-content-heading,
+    .about-page-title,
+    .services-hero-title {
+        font-size: 32px;
+        line-height: 1.1;
+    }
+    
+    .hero-content,
+    .services-hero-description,
+    .contact-hero-description {
+        font-size: 18px;
+    }
+    
+    .contact-hero-title {
+        font-size: 32px;
+    }
+    
+    /* Cards */
+    .Generac-card {
+        padding: 30px 20px;
+        margin: 40px 16px;
+        border-radius: 12px;
+    }
+    
+    .Generac-card-content-heading,
+    .EV-card-content-heading {
+        font-size: 24px;
+    }
+    
+    .Generac-card-content {
+        font-size: 16px;
+    }
+    
+    .about-section-heading {
+        font-size: 24px;
+    }
+    
+    .about-section-content {
+        font-size: 16px;
+    }
+    
+    /* Single column layouts */
+    .contact-grid,
+    .services-grid,
+    .testimonials-grid,
+    .why-choose-grid,
+    .why-contact-grid,
+    .trust-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .services-grid {
+        gap: 20px;
+    }
+    
+    /* Service cards */
+    .service-card-image-wrapper {
+        height: 200px;
+    }
+    
+    .service-card-content {
+        padding: 20px;
+    }
+    
+    /* About page */
+    .about-section {
+        padding: 50px 16px;
+    }
+    
+    .about-section-heading {
+        font-size: 24px;
+    }
+    
+    .about-page-content {
+        margin: 40px auto;
+        padding: 0 16px;
+    }
+    
+    .about-page-paragraph {
+        font-size: 16px;
+    }
+    
+    /* Form adjustments */
+    .contact-form-wrapper,
+    .contact-info-wrapper {
+        transform: none;
+        opacity: 1;
+    }
+    
+    /* Footer */
+    .footer-articles {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .footer-article {
+        margin-bottom: 30px;
+    }
+    
+    .footer-article:last-child {
+        margin-bottom: 0;
+    }
+    
+    /* Legal pages */
+    .legal-page {
+        padding: 40px 16px 80px;
+    }
+    
+    .legal-title {
+        font-size: 32px;
+    }
+    
+    .legal-heading {
+        font-size: 24px;
+    }
+    
+    .legal-text,
+    .legal-list li {
+        font-size: 15px;
+    }
+}
+
+/* ==========================================================================
+   Mobile Phones (375px - 575px)
+   ========================================================================== */
+
+@media screen and (max-width: 575px) {
+    /* Navigation - Mobile menu consideration */
+    .navigation-bar {
+        height: 60px;
+    }
+    
+    /* Adjust mobile nav width */
+    .mobile-nav {
+        width: 100%;
+        max-width: 280px;
+    }
+    
+    /* Adjust padding and margins */
+    .hero,
+    .contact-hero,
+    .services-hero,
+    .about-page-hero {
+        padding: 40px 12px 60px;
+    }
+    
+    /* Font size adjustments */
+    .hero-content-heading,
+    .about-page-title,
+    .services-hero-title,
+    .contact-hero-title {
+        font-size: 28px;
+    }
+    
+    .hero-content,
+    .services-hero-description,
+    .contact-hero-description {
+        font-size: 16px;
+    }
+    
+    .since {
+        font-size: 14px;
+    }
+    
+    /* Mobile nav font sizes */
+    .mobile-nav-links li a {
+        font-size: 20px;
+        padding: 10px 0;
+    }
+    
+    .mobile-nav-contact h3 {
+        font-size: 16px;
+    }
+    
+    .mobile-nav-contact p,
+    .mobile-nav-contact a {
+        font-size: 14px;
+    }
+    
+    /* Button sizes */
+    .hero-contact-link,
+    .form-submit-button,
+    .emergency-button,
+    .about-section-link {
+        padding: 10px 20px;
+        font-size: 15px;
+    }
+    
+    /* Cards and forms */
+    .contact-form,
+    .contact-info-card {
+        padding: 25px 20px;
+    }
+    
+    .form-input,
+    .form-textarea {
+        padding: 12px;
+        font-size: 16px;
+    }
+    
+    .service-card-title {
+        font-size: 22px;
+    }
+    
+    .service-card-description {
+        font-size: 15px;
+    }
+    
+    /* Contact info items */
+    .contact-info-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    
+    .contact-info-icon {
+        margin: 0 auto;
+    }
+    
+    .contact-info-content {
+        text-align: center;
+    }
+    
+    /* Section titles */
+    .services-overview-title,
+    .why-choose-title,
+    .testimonials-title,
+    .trust-title,
+    .why-contact-title {
+        font-size: 28px;
+        margin-bottom: 30px;
+    }
+    
+    .services-overview-description,
+    .why-choose-item-description,
+    .why-contact-item-description {
+        font-size: 16px;
+    }
+    
+    /* Animation adjustments for mobile */
+    .service-card,
+    .why-contact-item,
+    .testimonial-card {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    
+    /* Hide less important animations on mobile */
+    .slide-in-left,
+    .slide-in-right,
+    .fade-in-left,
+    .fade-in-right {
+        animation: none;
+        transform: none;
+        opacity: 1;
+    }
+}
+
+/* ==========================================================================
+   Small Mobile Phones (320px - 374px)
+   ========================================================================== */
+
+@media screen and (max-width: 374px) {
+    /* Extra small adjustments */
+    .navigation-bar {
+        padding: 0 10px;
+    }
+    
+    /* Mobile nav adjustments */
+    .mobile-nav {
+        padding: 70px 15px 30px;
+        width: 100%;
+    }
+    
+    .mobile-nav-links li a {
+        font-size: 18px;
+        padding: 8px 0;
+    }
+    
+    .mobile-nav-links li {
+        margin-bottom: 20px;
+    }
+    
+    /* Hero */
+    .hero-content-heading,
+    .about-page-title,
+    .services-hero-title,
+    .contact-hero-title {
+        font-size: 24px;
+    }
+    
+    .hero-content,
+    .services-hero-description,
+    .contact-hero-description {
+        font-size: 15px;
+    }
+    
+    /* Service cards */
+    .service-card {
+        border-radius: 12px;
+    }
+    
+    .service-card-image-wrapper {
+        height: 180px;
+    }
+    
+    .service-card-title {
+        font-size: 20px;
+    }
+    
+    .service-card-description {
+        font-size: 14px;
+    }
+    
+    /* Contact form */
+    .contact-form,
+    .contact-info-card {
+        padding: 20px 15px;
+    }
+    
+    .form-group {
+        margin-bottom: 16px;
+    }
+    
+    /* Emergency banner */
+    .emergency-banner {
+        padding: 20px 15px;
+    }
+    
+    .emergency-title {
+        font-size: 20px;
+    }
+    
+    .emergency-description {
+        font-size: 15px;
+    }
+    
+    /* Footer links */
+    .copyright-link {
+        margin: 2px;
+        font-size: 11px;
+    }
+    
+    /* Section spacing */
+    .why-contact,
+    .testimonials,
+    .trust-section,
+    .why-choose {
+        padding: 40px 12px;
+    }
+}
+
+/* ==========================================================================
+   Smartwatch & Tiny Screens (up to 319px)
+   ========================================================================== */
+
+@media screen and (max-width: 319px) {
+    /* Minimal viable layout for tiny screens */
+    body {
+        min-width: 280px;
+        font-size: 14px;
+    }
+    
+    .navigation-bar {
+        flex-direction: row;
+        height: auto;
+        padding: 10px;
+        gap: 10px;
+    }
+    
+    /* Menu icon adjustments for tiny screens */
+    .menu-toggle {
+        padding: 6px;
+    }
+    
+    .menu-icon,
+    .menu-icon::before,
+    .menu-icon::after {
+        width: 20px;
+        height: 2px;
+    }
+    
+    .menu-icon::before {
+        top: -5px;
+    }
+    
+    .menu-icon::after {
+        bottom: -5px;
+    }
+    
+    /* Mobile nav for tiny screens */
+    .mobile-nav {
+        width: 100%;
+        padding: 60px 10px 20px;
+    }
+    
+    .mobile-nav-links li a {
+        font-size: 16px;
+        padding: 6px 0;
+    }
+    
+    .mobile-nav-links li {
+        margin-bottom: 15px;
+    }
+    
+    /* Single column everything */
+    .hero,
+    .services-hero,
+    .contact-hero,
+    .about-page-hero {
+        padding: 30px 8px 40px;
+    }
+    
+    .hero-content-heading,
+    .about-page-title,
+    .services-hero-title,
+    .contact-hero-title {
+        font-size: 20px;
+    }
+    
+    .hero-content,
+    .services-hero-description,
+    .contact-hero-description {
+        font-size: 14px;
+    }
+    
+    /* Remove complex layouts */
+    .Generac-card,
+    .service-card,
+    .contact-form,
+    .contact-info-card {
+        border-radius: 8px;
+        padding: 15px 12px;
+        margin: 15px 8px;
+    }
+    
+    .service-card-image-wrapper {
+        height: 150px;
+    }
+    
+    .service-card-content {
+        padding: 15px;
+    }
+    
+    /* Stack all grid items */
+    .footer-articles {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    /* Simplify buttons */
+    .hero-contact-link,
+    .form-submit-button,
+    .emergency-button {
+        width: 100%;
+        text-align: center;
+        font-size: 14px;
+        padding: 8px 16px;
+    }
+    
+    /* Hide less critical elements for space */
+    .services-hero-subtitle,
+    .since,
+    .why-contact-icon,
+    .why-choose-icon,
+    .testimonial-author {
+        font-size: 12px;
+    }
+    
+    /* Reduce icon sizes */
+    .contact-info-icon,
+    .why-contact-icon,
+    .why-choose-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 24px;
+    }
+    
+    /* Simplify testimonials */
+    .testimonial-card {
+        padding: 20px 15px;
+    }
+    
+    .testimonial-quote {
+        font-size: 14px;
+    }
+}
+
+/* ==========================================================================
+   JavaScript for Mobile Menu Functionality
+   ========================================================================== */
+
+@media screen and (max-width: 768px) {
+    /* These styles will be enhanced with JavaScript */
+    .mobile-nav-links li a:focus {
+        outline: 2px solid #0071e3;
+        outline-offset: 2px;
+    }
+    
+    /* Close button inside mobile nav (optional) */
+    .mobile-nav-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: none;
+        border: none;
+        font-size: 24px;
+        color: #1d1d1f;
+        cursor: pointer;
+        padding: 8px;
+        z-index: 1003;
+    }
+    
+    @media (prefers-color-scheme: dark) {
+        .mobile-nav-close {
+            color: #f5f5f7;
+        }
+    }
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
+
+@media print {
+    /* Hide navigation and footer for printing */
+    .navigation-header,
+    footer,
+    .hero-contact-link,
+    .form-submit-button,
+    .service-card-link,
+    .emergency-button,
+    .why-contact-icon,
+    .why-choose-icon,
+    .contact-info-icon,
+    .menu-toggle,
+    .mobile-nav,
+    .mobile-nav-overlay {
+        display: none;
+    }
+    
+    /* Adjust layout for printing */
+    body {
+        font-size: 12pt;
+        line-height: 1.5;
+        color: #000;
+        background: #fff;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .hero,
+    .services-hero,
+    .contact-hero,
+    .about-page-hero {
+        padding: 20pt 0;
+        background: none;
+        page-break-inside: avoid;
+    }
+    
+    .hero-content-heading,
+    .about-page-title,
+    .services-hero-title,
+    .contact-hero-title {
+        color: #000;
+        font-size: 18pt;
+        margin-bottom: 10pt;
+    }
+    
+    .hero-content,
+    .services-hero-description,
+    .contact-hero-description,
+    .about-page-paragraph {
+        color: #333;
+        font-size: 12pt;
+        margin-bottom: 10pt;
+    }
+    
+    /* Service cards for print */
+    .service-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
+        margin: 10pt 0;
+    }
+    
+    .service-card-image-wrapper {
+        display: none;
+    }
+    
+    .service-card-content {
+        padding: 15pt;
+    }
+    
+    .service-card-title {
+        font-size: 14pt;
+        color: #000;
+    }
+    
+    .service-card-description {
+        font-size: 10pt;
+        color: #333;
+    }
+    
+    /* Ensure links are visible in print */
+    a {
+        color: #000;
+        text-decoration: underline;
+    }
+    
+    /* Remove background images */
+    .hero::before,
+    .contact-hero::before,
+    .services-hero::before,
+    .about-page-hero::before {
+        display: none;
+    }
+    
+    /* Contact form elements */
+    .contact-form,
+    .contact-info-card {
+        border: 1px solid #ccc;
+        background: #fff;
+    }
+    
+    .form-input,
+    .form-textarea {
+        border: 1px solid #ccc;
+        background: #fff;
+        color: #000;
+    }
+    
+    /* Legal pages print optimization */
+    .legal-page {
+        padding: 20pt 0;
+    }
+    
+    .legal-title {
+        font-size: 16pt;
+        color: #000;
+    }
+    
+    .legal-heading {
+        font-size: 14pt;
+        color: #000;
+        margin-top: 15pt;
+    }
+    
+    .legal-text {
+        font-size: 10pt;
+        color: #333;
+    }
+    
+    /* Prevent page breaks in important sections */
+    .contact-info-item,
+    .why-contact-item,
+    .why-choose-item {
+        break-inside: avoid;
+    }
+    
+    /* Add URL after links */
+    a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        font-size: 9pt;
+        color: #666;
+    }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast Mode
+   ========================================================================== */
+
+@media (prefers-contrast: high) {
+    body {
+        color: #000;
+        background: #fff;
+    }
+    
+    .navigation-header {
+        background: #fff;
+        border-bottom: 3px solid #000;
+    }
+    
+    .navigation-links li a {
+        color: #000;
+    }
+    
+    .menu-icon,
+    .menu-icon::before,
+    .menu-icon::after {
+        background-color: #000;
+    }
+    
+    .menu-toggle.active .menu-icon {
+        background-color: transparent;
+    }
+    
+    .hero-contact-link,
+    .form-submit-button,
+    .emergency-button,
+    .about-section-link {
+        background: #000;
+        color: #fff;
+        border: 3px solid #000;
+    }
+    
+    .Generac-card,
+    .service-card,
+    .contact-form,
+    .contact-info-card {
+        border: 3px solid #000;
+        background: #fff;
+    }
+    
+    .form-input,
+    .form-textarea {
+        border: 2px solid #000;
+    }
+    
+    .service-card-image {
+        filter: contrast(1.5);
+    }
+    
+    /* Mobile nav in high contrast */
+    .mobile-nav {
+        background: #fff;
+        border-left: 3px solid #000;
+    }
+    
+    .mobile-nav-links li a {
+        color: #000;
+        border-bottom: 2px solid #000;
+    }
+    
+    /* Improve text readability */
+    .hero-content,
+    .services-hero-description,
+    .contact-hero-description,
+    .about-page-paragraph {
+        color: #222;
+    }
+    
+    /* Links */
+    a {
+        text-decoration: underline;
+    }
+    
+    /* Focus states */
+    a:focus,
+    button:focus,
+    input:focus,
+    textarea:focus {
+        outline: 3px solid #000;
+        outline-offset: 2px;
+    }
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    
+    .service-card:hover,
+    .hero-contact-link:hover,
+    .form-submit-button:hover,
+    .emergency-button:hover,
+    .about-section-link:hover,
+    .service-card-link:hover {
+        transform: none;
+    }
+    
+    .service-card-image,
+    .sitemap-link:hover::before {
+        transition: none;
+    }
+    
+    .slide-in-left,
+    .slide-in-right,
+    .fade-in,
+    .slide-up,
+    .why-contact-item,
+    .testimonial-card,
+    .service-card {
+        opacity: 1;
+        transform: none;
+        transition: none;
+        animation: none;
+    }
+    
+    /* Mobile nav animations */
+    .mobile-nav {
+        transition: none;
+    }
+    
+    .mobile-nav-links li {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    
+    /* Menu icon animations */
+    .menu-icon,
+    .menu-icon::before,
+    .menu-icon::after {
+        transition: none;
+    }
+    
+    /* Remove parallax effects */
+    .hero::before,
+    .contact-hero::before,
+    .services-hero::before,
+    .about-page-hero::before {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* ==========================================================================
+   Landscape Orientation Optimizations
+   ========================================================================== */
+
+@media screen and (max-height: 600px) and (orientation: landscape) {
+    /* Adjust heights for landscape mobile */
+    .navigation-bar {
+        height: 60px;
+    }
+    
+    .hero,
+    .contact-hero,
+    .services-hero,
+    .about-page-hero {
+        padding: 30px 20px 40px;
+        min-height: auto;
+    }
+    
+    .hero-content-heading,
+    .about-page-title,
+    .services-hero-title,
+    .contact-hero-title {
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+    
+    .hero-content,
+    .services-hero-description,
+    .contact-hero-description {
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+    
+    /* Mobile nav in landscape */
+    .mobile-nav {
+        width: 320px;
+        padding: 60px 20px 30px;
+    }
+    
+    .mobile-nav-links li a {
+        font-size: 18px;
+        padding: 8px 0;
+    }
+    
+    .mobile-nav-links li {
+        margin-bottom: 15px;
+    }
+    
+    /* Reduce vertical spacing */
+    .about-page-content,
+    .contact-content,
+    .services-grid {
+        margin-top: 30px;
+        margin-bottom: 30px;
+    }
+    
+    .service-card-image-wrapper {
+        height: 150px;
+    }
+    
+    .service-card-content {
+        padding: 15px;
+    }
+    
+    /* Compact forms */
+    .contact-form,
+    .contact-info-card {
+        padding: 20px;
+    }
+    
+    .form-group {
+        margin-bottom: 15px;
+    }
+    
+    /* Stack contact info horizontally on landscape */
+    .contact-info-item {
+        flex-direction: row;
+        align-items: center;
+    }
+    
+    .contact-info-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+    
+    /* Adjust section spacing */
+    .why-contact,
+    .testimonials,
+    .trust-section,
+    .why-choose {
+        padding: 30px 20px;
+    }
+}
+
+/* ==========================================================================
+   Dark Mode Support
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+    body {
+        color: #f5f5f7;
+        background-color: #1d1d1f;
+    }
+    
+    .navigation-header {
+        background: rgba(29, 29, 31, 0.8);
+        backdrop-filter: saturate(180%) blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .navigation-links li a {
+        color: #f5f5f7;
+    }
+    
+    .hero,
+    .contact-hero,
+    .services-hero,
+    .about-page-hero,
+    .why-choose,
+    .trust-section {
+        background: linear-gradient(180deg, #2c2c2e 0%, #1d1d1f 100%);
+    }
+    
+    .hero-content-heading,
+    .about-page-title,
+    .services-hero-title,
+    .contact-hero-title,
+    .legal-title,
+    .service-card-title,
+    .why-contact-item-title,
+    .why-choose-item-title,
+    .about-section-heading,
+    .legal-heading {
+        color: #f5f5f7;
+    }
+    
+    .hero-content,
+    .services-hero-description,
+    .contact-hero-description,
+    .since,
+    .service-card-description,
+    .why-contact-item-description,
+    .why-choose-item-description,
+    .about-section-content,
+    .about-page-paragraph,
+    .legal-text,
+    .legal-list li {
+        color: #a1a1a6;
+    }
+    
+    .Generac-card,
+    .service-card,
+    .contact-form,
+    .contact-info-card,
+    .testimonial-card,
+    .emergency-banner {
+        background: #2c2c2e;
+    }
+    
+    .form-input,
+    .form-textarea {
+        background: #3a3a3c;
+        border-color: #464648;
+        color: #f5f5f7;
+    }
+    
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+        color: #8e8e93;
+    }
+    
+    footer {
+        background: #2c2c2e;
+    }
+    
+    .footer-article-heading {
+        color: #f5f5f7;
+    }
+    
+    .footer-article-content,
+    .copyright p,
+    .copyright small {
+        color: #a1a1a6;
+    }
+    
+    .copyright {
+        border-top-color: #464648;
+    }
+    
+    .fotter-quick-links li a {
+        color: #a1a1a6;
+    }
+    
+    .fotter-quick-links li a:hover {
+        color: #f5f5f7;
+    }
+    
+    /* Links in dark mode */
+    a {
+        color: #5fa8ff;
+    }
+    
+    a:hover {
+        color: #7bb7ff;
+    }
+    
+    .web-developer-portfolio {
+        color: #5fa8ff;
+    }
+    
+    .web-developer-portfolio:hover {
+        color: #7bb7ff;
+    }
+    
+    /* Testimonials in dark mode */
+    .testimonial-card {
+        border-left-color: #5fa8ff;
+    }
+    
+    .testimonial-quote {
+        color: #e5e5ea;
+    }
+    
+    .testimonial-author {
+        color: #8e8e93;
+    }
+    
+    /* Emergency banner in dark mode */
+    .emergency-banner {
+        background: linear-gradient(135deg, #0056b3 0%, #0066cc 100%);
+    }
+    
+    .emergency-description {
+        color: rgba(255, 255, 255, 0.9);
+    }
+    
+    /* Sitemap links in dark mode */
+    .sitemap-link {
+        color: #5fa8ff;
+    }
+    
+    .sitemap-link:hover {
+        color: #7bb7ff;
+    }
+    
+    /* Adjust image brightness for dark mode */
+    .service-card-image {
+        filter: brightness(0.8);
+    }
+    
+    .service-card:hover .service-card-image {
+        filter: brightness(0.9);
+    }
+}
+
+/* ==========================================================================
+   Touch Device Optimizations
+   ========================================================================== */
+
+@media (hover: none) and (pointer: coarse) {
+    /* Improve touch targets */
+    .navigation-links li a {
+        padding: 8px 12px;
+        display: block;
+    }
+    
+    .hero-contact-link,
+    .form-submit-button,
+    .emergency-button,
+    .about-section-link,
+    .service-card-link {
+        min-height: 44px;
+        min-width: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Menu toggle touch target */
+    .menu-toggle {
+        min-width: 44px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Mobile nav touch targets */
+    .mobile-nav-links li a {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+    }
+    
+    /* Remove hover effects for touch devices */
+    .service-card:hover {
+        transform: none;
+    }
+    
+    .service-card:active {
+        transform: scale(0.98);
+    }
+    
+    /* Improve form input touch targets */
+    .form-input,
+    .form-textarea,
+    select {
+        font-size: 16px; /* Prevent iOS zoom on focus */
+    }
+    
+    .form-label {
+        margin-bottom: 12px;
+    }
+    
+    /* Adjust button feedback */
+    .hero-contact-link:active,
+    .form-submit-button:active,
+    .emergency-button:active,
+    .menu-toggle:active {
+        transform: scale(0.95);
+        transition: transform 0.1s;
+    }
+    
+    /* Improve card touch interaction */
+    .service-card {
+        cursor: pointer;
+    }
+    
+    .service-card-content {
+        padding-top: 20px;
+    }
+    
+    /* Remove hover-based animations */
+    .service-card-link:hover::before,
+    .sitemap-link:hover::before {
+        opacity: 0;
+    }
+    
+    .service-card-link:active::before,
+    .sitemap-link:active::before {
+        opacity: 1;
+    }
+}
